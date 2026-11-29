@@ -118,7 +118,7 @@ public class HuskSyncCommand extends PluginCommand {
                 plugin.getLocales().getLocale("reload_complete").ifPresent(user::sendMessage);
             } catch (Throwable e) {
                 user.sendMessage(plugin.getLocales().format(
-                        "<red>내장 설정을 다시 불러오지 못했습니다. 콘솔을 확인해 주세요.</red>"
+                        "<red>내장 설정을 다시 불러오지 못했습니다. 콘솔을 확인해 주십시오.</red>"
                 ));
                 plugin.log(Level.SEVERE, "내장 설정 다시 불러오기 실패", e);
             }

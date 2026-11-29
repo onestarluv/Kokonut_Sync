@@ -309,7 +309,7 @@ public class UserDataCommand extends PluginCommand {
             return switch (type.toLowerCase(Locale.ENGLISH)) {
                 case "웹" -> DumpType.WEB;
                 case "파일" -> DumpType.FILE;
-                default -> throw new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(new com.mojang.brigadier.LiteralMessage("추출 방식은 웹 또는 파일을 입력해 주세요.")).createWithContext(reader);
+                default -> throw new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(new com.mojang.brigadier.LiteralMessage("추출 방식은 웹 또는 파일을 입력해 주십시오.")).createWithContext(reader);
             };
         }, (context, builder) -> {
             builder.suggest("웹");

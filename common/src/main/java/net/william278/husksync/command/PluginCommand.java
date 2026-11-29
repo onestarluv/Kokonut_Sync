@@ -106,7 +106,7 @@ public abstract class PluginCommand extends Command {
         return new ArgumentElement<>(name, reader -> {
             final String username = reader.readString();
             return plugin.getDatabase().getUserByName(username).orElseThrow(
-                    () -> new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(new com.mojang.brigadier.LiteralMessage("플레이어 또는 스냅샷을 확인해 주세요.")).createWithContext(reader)
+                    () -> new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(new com.mojang.brigadier.LiteralMessage("플레이어 또는 스냅샷을 확인해 주십시오.")).createWithContext(reader)
             );
         }, (context, builder) -> {
             plugin.getOnlineUsers().forEach(u -> builder.suggest(u.getName()));
@@ -120,7 +120,7 @@ public abstract class PluginCommand extends Command {
             try {
                 return UUID.fromString(reader.readString());
             } catch (IllegalArgumentException e) {
-                throw new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(new com.mojang.brigadier.LiteralMessage("플레이어 또는 스냅샷을 확인해 주세요.")).createWithContext(reader);
+                throw new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(new com.mojang.brigadier.LiteralMessage("플레이어 또는 스냅샷을 확인해 주십시오.")).createWithContext(reader);
             }
         }, (context, builder) -> {
             try {

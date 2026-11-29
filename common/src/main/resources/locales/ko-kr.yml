@@ -1,12 +1,12 @@
 locales:
   synchronization_complete: <color:#00fb9a>⏵ 데이터 연동됨!</color>
-  synchronization_failed: <color:#ff7e5e>⏵ 데이터 연동에 실패하였습니다! 관리자에게 문의해 주세요.</color>
+  synchronization_failed: <color:#ff7e5e>⏵ 데이터 연동에 실패하였습니다! 관리자에게 문의해 주십시오.</color>
   inventory_viewer_menu_title: <black>%1%님의 인벤토리
   ender_chest_viewer_menu_title: <black>%1%님의 엔더상자
   inventory_viewer_opened: <bold><color:#00fb9a>%1%</color></bold><color:#00fb9a>님의 ⌚ %2%의 인벤토리를 엽니다</color>
   ender_chest_viewer_opened: <bold><color:#00fb9a>%1%</color></bold><color:#00fb9a>님의 ⌚ %2%의 엔더상자를 엽니다</color>
   data_update_complete: <color:#00fb9a>🔔 당신의 데이터가 업데이트 되었습니다!</color>
-  data_update_failed: <color:#ff7e5e>🔔 데이터 업데이트에 실패하였습니다! 관리자에게 문의해 주세요.</color>
+  data_update_failed: <color:#ff7e5e>🔔 데이터 업데이트에 실패하였습니다! 관리자에게 문의해 주십시오.</color>
   user_registration_complete: <color:#00fb9a>⭐ 유저 등록이 완료되었습니다!</color>
   data_manager_title: '<bold><color:#00fb9a><hover:show_text:''<gray>플레이어 UUID:
 
@@ -113,9 +113,9 @@ locales:
   update_available: '<bold><color:#ff7e5e>HuskSync</color></bold> <color:#ff7e5e>| 새로운 버전의 HuskSync가 존재합니다: v%1% (현재 버전: v%2%).</color>'
   reload_complete: '내장 설정과 한국어 메시지를 다시 불러왔습니다. 연결 설정 변경은 서버를 재시작해야 적용됩니다.'
   system_status_header: '동기화 시스템 상태입니다.'
-  system_dump_confirm: '시스템 진단 자료에는 최근 서버 로그, 플러그인 상태, 실행 환경 및 설치된 플러그인 목록이 포함됩니다. 외부 서비스에 업로드하려면 <click:run_command:''/동기화 추출 확인''><underlined>/동기화 추출 확인</underlined></click>을 입력해 주세요.'
+  system_dump_confirm: '시스템 진단 자료에는 최근 서버 로그, 플러그인 상태, 실행 환경 및 설치된 플러그인 목록이 포함됩니다. 외부 서비스에 업로드하려면 <click:run_command:''/동기화 추출 확인''><underlined>/동기화 추출 확인</underlined></click>을 입력해 주십시오.'
   system_dump_started: '시스템 진단 자료를 준비하고 있습니다.'
-  system_dump_ready: '시스템 진단 자료를 준비했습니다. 아래 주소를 클릭해 주세요.'
+  system_dump_ready: '시스템 진단 자료를 준비했습니다. 아래 주소를 클릭해 주십시오.'
   error_invalid_syntax: <color:#ff3300>오류:</color> <color:#ff7e5e>잘못된 사용법. 사용법:</color> <italic><color:#ff7e5e><click:suggest_command:'%1%'><hover:show_text:'<color:#ff7e5e>&클릭하여 입력할 수 있습니다.'>%1%</hover></click></color></italic>
   error_invalid_player: <color:#ff3300>오류:</color> <color:#ff7e5e>해당 이름의 사용자를 찾을 수 없습니다.</color>
   error_invalid_data: '<red>스냅샷이 손상되었거나 올바르지 않아 데이터를 읽을 수 없습니다.</red>'
