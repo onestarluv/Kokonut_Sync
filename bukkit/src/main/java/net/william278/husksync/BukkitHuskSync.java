@@ -107,6 +107,8 @@ public class BukkitHuskSync extends JavaPlugin implements HuskSync, BukkitTask.S
     @Setter
     @Getter(AccessLevel.NONE)
     private Server serverName;
+    @Getter(AccessLevel.NONE)
+    private boolean inactive;
 
     @Override
     public void onLoad() {
@@ -129,6 +131,14 @@ public class BukkitHuskSync extends JavaPlugin implements HuskSync, BukkitTask.S
 
     @Override
     public void onEnable() {
+        // Core storage.mode: file and memory have no Redis and no other server to sync with; vanilla player data is used as is.
+        final var core = getServer().getServicesManager().load(kr.gomsv.kokonutCore.api.database.CoreDatabase.class);
+        if (core != null && core.embedded()) {
+            log(Level.WARNING, "Kokonut-Core storage.mode 가 file 또는 memory 라서 Kokonut_Sync 를 끕니다. 인벤토리는 이 서버의 playerdata 로만 저장됩니다.");
+            inactive = true;
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
         loadServer();
         this.audiences = BukkitAudiences.create(this);
         this.toilet = BukkitToilet.create(getDumpOptions());
@@ -202,6 +212,7 @@ public class BukkitHuskSync extends JavaPlugin implements HuskSync, BukkitTask.S
 
     @Override
     public void onDisable() {
+        if (inactive) return; // Nothing was started.
         // Handle shutdown
         this.disabling = true;
 
