@@ -419,8 +419,11 @@ public class RedisManager implements RedisPubSubListener<byte[], byte[]> {
         final byte[] keyFormat = String.format("%s*", RedisKeyType.DATA_CHECKOUT.getKeyPrefix(clusterId))
                 .getBytes(StandardCharsets.UTF_8);
         tryExecute(connection -> {
-                    final List<byte[]> keys = connection.sync().keys(keyFormat);
-                    for (byte[] key : keys) {
+                    // SCAN instead of KEYS: the plugin Redis refuses KEYS, and SCAN does not block other clients
+                    final ScanIterator<byte[]> keys = ScanIterator.scan(
+                            connection.sync(), ScanArgs.Builder.matches(keyFormat));
+                    while (keys.hasNext()) {
+                        final byte[] key = keys.next();
                         if (Arrays.equals(connection.sync().get(key), plugin.getServerName().getBytes(StandardCharsets.UTF_8))) {
                             connection.sync().del(key);
                         }
