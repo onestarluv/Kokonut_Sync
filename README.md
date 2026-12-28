@@ -10,10 +10,16 @@
 
 빌드: `gradlew.bat :common:test :bukkit:26.3:build`
 
-Core JAR 기본 경로는 `../core/Kokonut_Core/build/libs/Kokonut-Core-cbt-1.0.jar`이며 `-PcoreJar=경로`로 지정할 수 있습니다.
+Core JAR 기본 경로는 `../Kokonut_Core/build/libs/Kokonut-Core-cbt-1.0.jar`이며 `-PcoreJar=경로`로 지정할 수 있습니다.
 산출물: `target/Kokonut_Sync-Bukkit-cbt-1.0+mc.26.3.jar`.
 
 HuskSync 기반 포크이며 원본 저작권 및 Apache-2.0 라이선스는 유지합니다.
+
+## 켜지는 조건
+
+Core `storage.mode`가 `file`이나 `memory`이면 스스로 꺼집니다. MySQL과 Redis 없이 서버 한 대만 켜는 상태라 동기화할 곳이 없기 때문이고, 인벤토리는 그 서버의 바닐라 저장 파일에만 남습니다.
+
+서버를 끌 때 남은 체크아웃 키는 `KEYS` 대신 `SCAN`으로 찾아 지웁니다. 플러그인용 Redis가 `KEYS`를 막아 두었습니다.
 
 ## 한국어 명령어와 시스템 메시지
 
