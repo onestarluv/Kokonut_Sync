@@ -19,6 +19,7 @@
 
 package net.william278.husksync.command;
 
+import kr.gomsv.kokonutCore.api.util.ServerNicknameUtil;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.william278.husksync.HuskSync;
@@ -87,16 +88,35 @@ public abstract class PluginCommand extends Command {
         return user.getUuid() == null ? plugin.getConsole() : plugin.getOnlineUser(user.getUuid()).orElseThrow();
     }
 
+    /** 에고버스: 공백 전까지 읽는다. readString() 은 따옴표 없는 한글 별명에서 멈춘다. */
+    @NotNull
+    private static String readName(@NotNull com.mojang.brigadier.StringReader reader) throws CommandSyntaxException {
+        if (reader.canRead() && com.mojang.brigadier.StringReader.isQuotedStringStart(reader.peek())) return reader.readString();
+        final int start = reader.getCursor();
+        while (reader.canRead() && !Character.isWhitespace(reader.peek())) reader.skip();
+        return reader.getString().substring(start, reader.getCursor());
+    }
+
+    @NotNull
+    private static String displayName(@NotNull User user) {
+        return ServerNicknameUtil.displayName(user.getUuid(), user.getName());
+    }
+
+    @NotNull
+    private java.util.Optional<User> userByNickname(@NotNull String nickname) {
+        return ServerNicknameUtil.findUuidByNickname(nickname).flatMap(plugin.getDatabase()::getUser);
+    }
+
     @NotNull
     @SuppressWarnings("SameParameterValue")
     protected <S> ArgumentElement<S, OnlineUser> onlineUser(@NotNull String name) {
         return new ArgumentElement<>(name, reader -> {
-            final String username = reader.readString();
+            final String username = readName(reader);
             return plugin.getOnlineUsers().stream()
-                    .filter(user -> username.equals(user.getName()))
+                    .filter(user -> username.equalsIgnoreCase(user.getName()) || username.equalsIgnoreCase(displayName(user)))
                     .findFirst().orElse(null);
         }, (context, builder) -> {
-            plugin.getOnlineUsers().forEach(u -> builder.suggest(u.getName()));
+            plugin.getOnlineUsers().forEach(u -> builder.suggest(displayName(u)));
             return builder.buildFuture();
         });
     }
@@ -104,12 +124,12 @@ public abstract class PluginCommand extends Command {
     @NotNull
     protected <S> ArgumentElement<S, User> user(@NotNull String name) {
         return new ArgumentElement<>(name, reader -> {
-            final String username = reader.readString();
-            return plugin.getDatabase().getUserByName(username).orElseThrow(
+            final String username = readName(reader);
+            return plugin.getDatabase().getUserByName(username).or(() -> userByNickname(username)).orElseThrow(
                     () -> new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(new com.mojang.brigadier.LiteralMessage("플레이어 또는 스냅샷을 확인해 주십시오.")).createWithContext(reader)
             );
         }, (context, builder) -> {
-            plugin.getOnlineUsers().forEach(u -> builder.suggest(u.getName()));
+            plugin.getOnlineUsers().forEach(u -> builder.suggest(displayName(u)));
             return builder.buildFuture();
         });
     }
